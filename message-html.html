@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <h1>评论区</h1>
+    <textarea id = "messageInput" placeholder="发表您的看法……"></textarea>
+    <button id = "submitButton">发布留言</button>
+    <div id = "messageList">
+
+    </div>
+    <script>
+        const SUPABASE_URL =
+        'https://buyqodbqbtdbhepxadrl.supabase.co';
+
+        const SUPABASE_ANON_KEY =
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1eXFvZGJxYnRkYmhlcHhhZHJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5OTcwMDQsImV4cCI6MjEwMjU3MzAwNH0.r3fqmXd_sunzhJEa3r76VxmO3y0yN3DawVwMJ0j4Eng';
+       
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        const button = document.getElementById("submitButton")
+        button.addEventListener("click", async function(){
+            const text = input.value.trim()
+            if(text ===""){
+                alert("请输入留言"
+                )
+                return
+            }
+            const {error} = await db
+                .from("message")
+                .insert({content: text})
+
+            if(error){
+                console.log(error)
+                alert("发布失败，请重试")
+            }
+
+            console.log(error)
+            input.value =""
+            loadmsg()
+        })
+        const input = document.getElementById("messageInput");
+        
+        async function loadmsg() {
+            const{data, error} = await db
+                .from("message")
+                .select("*")
+
+            console.log(data);
+            console.log(error)
+            
+            const messageList = document.getElementById("messageList")
+            messageList.innerHTML = ""
+            data.forEach(function(msg){
+                const message = document.createElement("p")
+                message.textContent = msg.content
+                messageList.appendChild(message)
+            })
+        }
+
+        
+
+    </script>
+
+</body>
+</html>

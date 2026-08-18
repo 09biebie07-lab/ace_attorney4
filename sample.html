@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公共留言板（所有人可见）</title>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            margin: 30px auto;
+            max-width: 600px;
+            padding: 0 15px;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1a1a1a;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            resize: none;
+            font-size: 14px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+            font-size: 14px;
+            float: right;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        #msgList {
+            margin-top: 30px;
+        }
+
+        .message-item {
+            background: #fdfdfd;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .message-item p {
+            margin: 0 0 8px 0;
+            line-height: 1.5;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .message-item small {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .status {
+            color: #999;
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>公共留言板</h2>
+
+    <div class="clearfix">
+        <textarea
+            id="msgInput"
+            maxlength="1000"
+            placeholder="写下你的留言，所有人都能看到..."
+        ></textarea>
+
+        <button id="submitBtn">发布留言</button>
+    </div>
+
+    <div id="msgList">
+        <p class="status">正在加载最新留言...</p>
+    </div>
+
+</div>
+
+
+<script>
+    // =========================
+    // Supabase 配置
+    // =========================
+
+    const SUPABASE_URL =
+        'https://buyqodbqbtdbhepxadrl.supabase.co';
+
+    const SUPABASE_ANON_KEY =
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1eXFvZGJxYnRkYmhlcHhhZHJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5OTcwMDQsImV4cCI6MjEwMjU3MzAwNH0.r3fqmXd_sunzhJEa3r76VxmO3y0yN3DawVwMJ0j4Eng';
+
+
+    // 创建 Supabase 客户端
+    const { createClient } = supabase;
+
+    const db = createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+    // =========================
+    // 页面初始化
+    // =========================
+
+    window.addEventListener('DOMContentLoaded', () => {
+
+        const submitBtn =
+            document.getElementById('submitBtn');
+
+        const msgInput =
+            document.getElementById('msgInput');
+
+
+        submitBtn.addEventListener(
+            'click',
+            addMessage
+        );
+
+
+        // Ctrl + Enter / Command + Enter 发布
+        msgInput.addEventListener(
+            'keydown',
+            function(event) {
+
+                if (
+                    event.key === 'Enter' &&
+                    (event.ctrlKey || event.metaKey)
+                ) {
+                    addMessage();
+                }
+
+            }
+        );
+
+
+        fetchMessages();
+
+    });
+
+
+    // =========================
+    // 获取留言
+    // =========================
+
+    async function fetchMessages() {
+
+        const msgList =
+            document.getElementById('msgList');
+
+        msgList.innerHTML =
+            '<p class="status">正在加载最新留言...</p>';
+
+
+        try {
+
+            const { data, error } = await db
+                .from('message')
+                .select('id, content, created_at')
+                .order(
+                    'created_at',
+                    { ascending: false }
+                )
+                .limit(100);
+
+
+            if (error) {
+                throw error;
+            }
+
+
+            msgList.innerHTML = '';
+
+
+            if (!data || data.length === 0) {
+
+                const empty =
+                    document.createElement('p');
+
+                empty.className = 'status';
+
+                empty.textContent =
+                    '暂无留言，快来抢沙发！';
+
+                msgList.appendChild(empty);
+
+                return;
+            }
+
+
+            data.forEach(msg => {
+
+                const item =
+                    document.createElement('div');
+
+                item.className =
+                    'message-item';
+
+
+                // 留言正文
+                const content =
+                    document.createElement('p');
+
+                content.textContent =
+                    msg.content ?? '';
+
+
+                // 发布时间
+                const time =
+                    document.createElement('small');
+
+
+                if (msg.created_at) {
+
+                    const date =
+                        new Date(msg.created_at);
+
+                    time.textContent =
+                        '发布于：' +
+                        date.toLocaleString();
+
+                } else {
+
+                    time.textContent =
+                        '发布时间未知';
+
+                }
+
+
+                item.appendChild(content);
+                item.appendChild(time);
+
+                msgList.appendChild(item);
+
+            });
+
+
+        } catch (error) {
+
+            console.error(
+                '获取留言失败：',
+                error
+            );
+
+            msgList.innerHTML = '';
+
+            const errorText =
+                document.createElement('p');
+
+            errorText.className =
+                'error';
+
+            errorText.textContent =
+                '获取留言失败：' +
+                error.message;
+
+            msgList.appendChild(errorText);
+
+        }
+
+    }
+
+
+    // =========================
+    // 发布留言
+    // =========================
+
+    async function addMessage() {
+
+        const input =
+            document.getElementById('msgInput');
+
+        const button =
+            document.getElementById('submitBtn');
+
+        const text =
+            input.value.trim();
+
+
+        if (text === '') {
+
+            alert('留言内容不能为空！');
+
+            return;
+
+        }
+
+
+        button.disabled = true;
+        button.textContent = '发布中...';
+
+
+        try {
+
+            const { error } = await db
+                .from('message')
+                .insert([
+                    {
+                        content: text
+                    }
+                ]);
+
+
+            if (error) {
+                throw error;
+            }
+
+
+            // 清空输入框
+            input.value = '';
+
+
+            // 重新读取留言
+            await fetchMessages();
+
+
+        } catch (error) {
+
+            console.error(
+                '发布留言失败：',
+                error
+            );
+
+            alert(
+                '发布失败！原因：' +
+                error.message
+            );
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent =
+                '发布留言';
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

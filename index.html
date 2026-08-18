@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+    <div class = "icon">
+        <image src ="yaboo.png" width = 200px >
+    </div>
+    <div class = "main-nav container flex">
+         <div class = "nav-links" >
+            <ul>
+                <li class = "nav-item"><a href= "123.html">法律</a></li>
+                <li class = "nav-item">社会</li>
+                <li class = "nav-item">金融</li>
+                <li class = "nav-item">国际</li>
+                <li class = "nav-item">国内</li>
+                <li class = "nav-item">留言板</li>
+            </ul>
+        </div>
+        <div class = "search-bar">
+        <input type = "text" id = "SearchInput" class = "news-input" placeholder="e.g. 成步堂龙一">
+        <button class = "search-button" id = "search-button"> Search </button>
+    </div>
+    </div>
+
+        <script>
+            const searchInput = document.getElementById('SearchInput');
+            const searchButton = document.getElementById('search-button');
+            function search(){
+                const keyword = searchInput.value.trim()
+                if (keyword === "成步堂龙一"|| keyword === "成步堂"){
+                    window.location.href = "123.html";
+                }
+
+                else if(keyword === "王泥喜" || keyword === "王泥喜法介"){
+                    window.location.href = "456.html";
+
+                } 
+            }
+
+            searchButton.addEventListener("click", search);
+            searchInput.addEventListener("keydown", function(event){
+                if(event.key === "Enter"){
+                    search();
+                }
+            })
+        </script>
+    
+
+    <div class = "test-box" >
+        <div class="text1">
+
+            <ul>
+                <img src = "pho.png" alt = "图片" width = "600">
+                <h3 style = "font-size: 20px; margin-bottom: -5px;"><strong >七年前的案件沉冤昭雪，成步堂龙一的又一次逆转！！</strong></h3>
+                <p style="font-size: 12px;color: grey; text-decoration: underline; ">叔阿崖在线</p>
+                <p style="margin-top:-10px; margin-bottom:-10px; font-size: 15px;color: grey;">2026年10月7日下午3时，随着全国第一次实验法庭的圆满结束，
+                    七年前轰动司法界的成步堂 龙一伪证案也迎来了出乎意料的反转。而深藏其中，更为黑暗的阴谋昭然若揭……<p >
+                <li style="font-size: 14px; color:blue;text-decoration: underline;"><a href= "123.html">阅读全文</a></li>
+                <p  style="margin-left: -30px ;text-decoration: none; color:#D3D3D3">_________________________________________________________________________________</p>
+            </ul>
+        <!--<div class="small-news">
+            
+        </div>-->
+        </div>
+
+        <div class="text2">
+             <ul>
+                <img src="xiangye.jpg" alt="图片" width="250">
+                <h3 style = "font-size: 18px;margin-top: 1px; margin-left:0px" ><strong>突发！牙琉浪潮宣布解散</strong></h3>
+                <h2 style="font-size:18px ;margin-bottom:-10px;margin-left:-10px;margin-bottom: 10px;text-decoration: none; color: grey;">大家都在搜</h2>
+
+                <ol class="news-list">
+                <p  style="margin-left: -30px ;text-decoration: none; color:#D3D3D3">_________________________________________</p>
+                <li>巨星的陨落！著名魔术师 布应该友画确认死亡</li>
+                <p style="  text-decoration: none; color:#D3D3D3">_________________________________________</p>
+                <li>牙琉响也接受采访：“作为检察官，如果没有与真相玉石俱焚的信念，这个职位的存在将毫无意义。”</li>
+                <p style="text-decoration: none; color:#D3D3D3">_________________________________________</p>
+                <li>首次模拟法庭顺利结束。陪审团模式将在全国范围内被采用。“为了结束司法的黑暗时代，我们不能退缩，也不能停下脚步，这只是个开始。”</li>
+                <p  style="text-decoration: none; color:#D3D3D3">_________________________________________</p>
+                <li>音乐女神拉米罗亚临时决定与牙琉浪潮一起再次演奏《恋与吉他小夜曲》作为告别演出，气氛火爆，开票一秒后完售。</li>
+                <p  style="text-decoration: none; color:#D3D3D3">_________________________________________</p>
+                
+                </ol>
+
+            </ul>
+        </div>
+
+
+
+
+          <!-- 悬浮框结构 -->
+        <div class="go-top">
+        <a href="#"><image src = "back.png" width = 30px></image></a>
+         </div>
+
+        </div>
+        <div class="ad" id ="ad">
+            <button id = "close-btn" style="border: none" onclick ="closeWin()">x</button>
+            <image src = "nails.PNG" width = 200px></image>
+         </div>
+         <script>
+            function closeWin(){
+                document.getElementById('ad').style.display ='none';
+            }
+         </script>
+
+    </div>
+
+    <div class = "third-box" >
+        <div class ="text3">
+
+            <div class = "dec">
+                <img src = "daibujun.png" >
+                <h2 style="margin-top: 20px; font-size: 18px; color:grey">为您推荐</h2>
+                   
+            </div>
+            <div class = "wangnixi">
+                 
+                 <img src="wangnixi.png" alt="图片" >
+                 <h2 style="margin-top: 10px;font-size: 18px"><strong>司法界冉冉升起的新星，王泥喜 法介律师</strong></h2>
+                
+    
+            </div>
+          
+            
+        </div>
+        <div class = "text4">
+            <ul>
+
+                <li>“能够参与模拟法庭并让被掩埋的真相重见光明，我十分高兴。这次的胜诉这不仅是我一人的功劳。”王泥喜律师对记者表示，“在接下来的日子里……”</li>
+                 <h2 style="margin-top: 30px;font-size: 18px; color: black;"><strong>绘濑真琴自昏迷中醒来并获得无罪判决</strong></h2>
+                 <li>10月7日，实验法庭的被告人绘濑真琴不慎服用了极少量奥托奎宁导致庭审中断。经过长达48小时的昏迷，她终于在今早醒来，目前已脱离生命危险。</li>
+            </ul>
+
+           
+            
+        </div>
+    </div>
+
+
+
+</body>
+</html>

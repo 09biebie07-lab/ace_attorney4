@@ -1,0 +1,251 @@
+
+body{
+    font-family: "SimSun", "宋体"， serif;
+    overflow-x: auto;
+}
+.flex{
+    display: flex;
+    align-items: center;
+}
+/*工具栏*/
+.container{
+    max-width: 100%;
+    box-shadow: 0 0 2px;
+    background-color: #d3d3d3;
+    margin-inline: auto;
+    overflow: hidden;
+    margin-left: 100;
+    max-width: 1000px;
+}
+.main-nav{
+    justify-content: center;
+    padding-block: 8px;
+}
+.nav-links{
+    top: 0;
+    z-index: 0;
+    left: 0;
+    right: 0;
+}
+.nav-item{
+    padding:0px 25px;
+    border-right: 1px solid #999;
+}
+.nav-item:last-child{
+    border-right: none;
+}
+
+.nav-links ul{
+    list-style-type:None;
+    display: flex;
+    margin: 0px;
+    padding: 10;
+    writing-mode: horizontal-tb;
+    flex-wrap: nowrap;     /* 禁止自动换行/竖排 */
+    white-space: nowrap;   /* 防止文字挤压换行 */
+    overflow-x: auto; 
+}
+
+
+/*搜索栏*/
+.search-button{
+    cursor: pointer;
+    height: 30px;
+}
+.search-bar{
+    text-align: center;
+    height: 30px;
+    display: flex;
+    margin-left: 200px;
+}
+.news-input{
+    height: 25px;
+}
+
+
+/*新闻栏*/
+.test-box{
+    display: flex;
+    width: 1000px;
+    margin: 10px auto 0;
+    gap:10px;
+    justify-content: center;
+    object-fit: contain;
+    max-width: 800px;
+}
+
+.test-box ul{
+    list-style-type:None;
+
+}
+
+.text1{
+    display: flex;
+    border-left:1px solid #d3d3d3;
+    border-top:1px solid #d3d3d3;
+    border-right: 1px solid #d3d3d3;
+  
+    width: 800px;
+    height: 1000px;
+    padding-right: 10px;
+    
+}
+
+.text2{
+    border-top:1px solid #d3d3d3;
+    border-left:1px solid #d3d3d3;
+    border-right: 1px solid #d3d3d3;
+    width:400px;
+    height: 1000px;
+}
+.text2 p{
+        margin-bottom: 0px;
+        color:black;
+        font-size: 15px;
+        margin-right: 20px;
+        margin-left: -45px;
+        margin-top: -5px; 
+}
+
+.text2 li{
+        margin-bottom: 0px;
+        color:black;
+        font-size: 14px;
+        margin-right: 50px;
+        margin-left: -15px;
+        margin-top: 10px; 
+
+}
+.text1 li{
+    margin-bottom: -10px;
+    margin-top: -2px
+}
+
+.news-list li::marker {
+    margin-right: 10px; 
+    font-size: 20px;
+    font-weight: bold;
+    color: #999;
+}
+
+
+
+
+
+
+
+
+.third-box{
+    width: 1000px;
+    margin: 10px auto 0;
+    gap:10px;
+    justify-content: center;
+    object-fit: contain;
+    max-width: 800px;
+}
+
+.text3{
+    display: flex;
+    flex-direction: column;
+    margin-top: -600px;
+    margin-left: -700px;
+    gap:10px;
+    align-items: center;
+}
+
+.text3 img{
+    display: flex;
+    flex-shrink: 0;
+    width:150px
+}
+
+
+.text4 ul{
+    list-style-type:None;
+    margin-top: -65px;
+    margin-left: -12px;
+    font-size: 15px;
+    width:480px;
+    color:grey
+}
+
+.text4 li{
+    margin-top: -10px;
+}
+
+/*icon*/
+
+.icon{
+    margin-left: 300px
+}
+.small-news img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    margin-left:-260px;
+    margin-top: 500px;
+    display: flex
+}
+
+.dec{
+    margin-left: -150px;
+    display: flex;
+    gap:10px;
+    margin-top: 60px;
+    align-items:end;
+    position: static;
+
+}
+
+.dec img{
+    display: flex;
+    flex-shrink: 0;
+    width:50px
+}
+
+
+.wangnixi{
+    display: flex;
+    gap:10px;
+    margin-top: 0px;
+    margin-left: -40px;
+    align-items:start;
+    position: static;
+    gap:20px
+}
+.wangnixi img{
+    display: flex;
+    flex-shrink: 0;
+    width:100px;
+    margin-left: 200px;
+    border: 1px solid #d3d3d3;
+}
+
+
+
+
+
+
+.go-top {
+    position: fixed;	        /* 设置fixed固定定位 */
+    bottom: 20px;		/* 距离浏览器窗口下边框20px */
+    right: 20px;		/* 距离浏览器窗口右边框20px */
+  }
+  .go-top a {
+    display: block;			/* 将<a>标签设为块元素，用于美化样式 */
+    text-decoration: none;		/* 取消超链接下画线 */
+    color: #333;			/* 设置文本颜色 */	/* 设置边框样式 */
+    padding: 10px 20px;			/* 设置内边距 */
+    border-radius: 5px;			/* 设置圆角矩形 */
+    letter-spacing: 2px;		/* 设置文字间距 */
+  }
+
+  .ad{
+    position:absolute;	        /* 设置fixed固定定位 */
+    top: 100px;		/* 距离浏览器窗口下边框20px */
+    right: 30px;
+    background-color: white;
+    width:200px;
+    height: 200px;
+  }
+
